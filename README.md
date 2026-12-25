@@ -51,6 +51,17 @@ The main reason: 39% of the hand-labelled reviews raise more than one complaint,
 
 Number 3 is the hand-labelled data (`3_human_labels.xlsx`), not a notebook.
 
+## What we tried and dropped
+
+- **A sentiment classifier.** We built one first, but the star ratings already show who is unhappy. The useful question was why.
+- **Other ways to tag complaints.** On our first 104 hand-labelled reviews, topic modelling (NMF) reached a micro F1 of 0.54 and sentence embeddings (SBERT) 0.61. The LLM reached 0.81.
+- **A bigger model.** Claude Sonnet scored 0.84 against 0.82 for Haiku. That is within the noise and cost about 20 times more, so we kept Haiku.
+- **A result that didn't last.** In a first sample of about 1,000 reviews, skin reactions seemed to fall as prices rose (49% to 42%, p = 0.056). With 8,000 reviews the pattern was gone.
+
+One thing we kept: a detailed prompt. Giving the LLM full definitions and rules instead of only the theme names raised its score from 0.73 to 0.82.
+
+The prompt test is in notebook 4. The other experiments are described in our project report and their code is not in this repo.
+
 ## Run it
 
 ```bash
