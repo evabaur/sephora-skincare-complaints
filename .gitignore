@@ -1,0 +1,10 @@
+.env
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+# raw Kaggle files
+notebooks/reviews_*.csv
+notebooks/product_info.csv
+# charts saved when notebooks are re-run
+notebooks/chart_*.png
+notebooks/*_partial.csv
